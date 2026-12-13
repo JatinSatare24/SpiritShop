@@ -1,7 +1,6 @@
 import Image from "next/image";
-import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardHeader, CardFooter } from '@/components/ui/card';
 import fetchPotions from "@/lib/github";
+import PotionGrid from "@/components/potions/potion-grid";
 import { PotionType } from "@/types/github";
 
 export default async function Home() {
@@ -18,13 +17,7 @@ export default async function Home() {
           Discover magical potions brewed from the power of popular open source
         </p>
       </div>
-      {potions.map((potion: PotionType, index: number) => {
-        return <Card className="" key={`${potion.full_name}-${index}`}>
-          <CardHeader>{potion.name}</CardHeader>
-          <CardContent>{potion.description}</CardContent>
-          <CardFooter><div className="flex items-center gap-2">{potion.topics.map((topic) => <span key={topic}>{topic}</span>)}</div></CardFooter>
-        </Card>
-      })}
+      <PotionGrid potions={potions} />
     </main>
   );
 }
