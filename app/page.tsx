@@ -3,7 +3,6 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardFooter } from '@/components/ui/card';
 import fetchPotions from "@/lib/github";
 import { PotionType } from "@/types/github";
-import { Span } from "next/dist/trace";
 
 export default async function Home() {
 

@@ -22,7 +22,7 @@ const transformRepoToPotion = (repo: GithubRepo, index: number) => {
 
 export default async function fetchPotions() {
 
-    const url = `${GITHUB_API_URL}/search/repositories?q=topic:javascript+stars:>5000&sort=stars&order=desc`;
+    const url = `${GITHUB_API_URL}/search/repositories?q=topic:javascript+stars:>7000&sort=stars&order=desc`;
 
     const githubToken = process.env.GITHUB_TOKEN
 
@@ -32,14 +32,14 @@ export default async function fetchPotions() {
     };
 
     try {
-        const response = await fetch(url, { headers });
+        const response = await fetch(url, { headers, cache: 'force-cache' });
         if (!response.ok) {
             throw new Error(`Failed to fetch potions`);
         }
 
         const data = await response.json();
         return data.items.map((repo: GithubRepo, index: number) => {
-           return transformRepoToPotion(repo, index)
+            return transformRepoToPotion(repo, index)
         })
     } catch (error) {
         console.error((error as Error).message);
